@@ -1,0 +1,2 @@
+const r=require('express').Router(),auth=require('../middleware/auth'),Visit=require('../models/Visit');
+r.get('/stats',auth,async(req,res)=>{const s=new Date();s.setHours(0,0,0,0);const e=new Date();e.setHours(23,59,59,999);const [today,active,expected,checkedOut]=await Promise.all([Visit.countDocuments({createdAt:{$gte:s,$lte:e}}),Visit.countDocuments({status:'checked-in'}),Visit.countDocuments({status:'expected'}),Visit.countDocuments({status:'checked-out',checkOut:{$gte:s,$lte:e}})]);res.json({today,active,expected,checkedOut})});module.exports=r;

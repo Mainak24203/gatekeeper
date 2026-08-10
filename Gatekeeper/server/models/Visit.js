@@ -1,0 +1,2 @@
+const mongoose=require('mongoose');
+module.exports=mongoose.model('Visit',new mongoose.Schema({visitor:{type:mongoose.Schema.Types.ObjectId,ref:'Visitor',required:true},host:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},department:String,purpose:{type:String,required:true},status:{type:String,enum:['expected','checked-in','checked-out'],default:'expected'},checkIn:Date,checkOut:Date,passCode:{type:String,unique:true}},{timestamps:true}));
